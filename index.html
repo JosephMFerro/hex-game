@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A strategy board game from 1994. Play the computer, a friend beside you, or a friend online." />
+    <title>Hex</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 28 9v14l-12 7L4 23V9z' fill='%232f62a0'/></svg>" />
+    <script type="module" crossorigin src="./assets/index-DvIrYnR9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BDAVKbxy.css">
+  </head>
+  <body>
+    <main class="table">
+      <div class="field" id="field"></div>
+      <section class="panel" aria-label="Game">
+        <h1 class="wordmark">Hex</h1>
+        <div class="status" aria-live="polite">
+          <p class="turn" id="turn"></p>
+          <p class="event" id="event"></p>
+          <p class="hint" id="hint"></p>
+        </div>
+        <button class="primary" id="pass" type="button" hidden>Pass</button>
+        <button class="primary" id="retry" type="button" hidden>Try again</button>
+        <div class="online" id="online" hidden>
+          <p id="seat"></p>
+          <p id="friend" class="presence" hidden></p>
+          <div id="invite" hidden>
+            <label for="invite-link">Send this link to your friend</label>
+            <div class="copy">
+              <input id="invite-link" type="text" readonly />
+              <button id="copy" type="button">Copy link</button>
+            </div>
+          </div>
+        </div>
+        <dl class="captures" id="captures"></dl>
+        <div class="actions">
+          <button id="undo" type="button">Undo</button>
+          <button id="new-game" type="button">New game</button>
+        </div>
+        <details class="help">
+          <summary>How to play</summary>
+          <ul>
+            <li>Slide one piece in a straight line, as far as the way is clear. Nothing crosses the center.</li>
+            <li>Trap an enemy piece between two of yours, at any distance, and it is hexed. It can't move or trap anything.</li>
+            <li>Free a hexed piece by blocking the line, or by hexing one of the two pieces holding it.</li>
+            <li>If an enemy piece is hexed when your turn starts, you can spend the turn capturing it.</li>
+            <li>You can't stop between two enemy pieces, but you can pass through.</li>
+            <li>Win by capturing the enemy Hexcellency (the tall piece), or by moving yours to the Hexdom of your color on the far side.</li>
+          </ul>
+        </details>
+      </section>
+    </main>
+
+    <dialog id="setup" aria-labelledby="setup-title">
+      <form method="dialog">
+        <h2 id="setup-title">New game</h2>
+        <fieldset id="opponents"><legend>Play against</legend></fieldset>
+        <fieldset id="pairs"><legend>Colors</legend></fieldset>
+        <fieldset id="sides"><legend>Your color</legend></fieldset>
+        <fieldset id="starters"><legend>Who starts</legend></fieldset>
+        <div class="actions">
+          <button class="primary" value="start">Start game</button>
+          <button value="cancel" formnovalidate>Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="invitation" aria-labelledby="invitation-title">
+      <form method="dialog">
+        <h2 id="invitation-title">Join this game?</h2>
+        <p id="invitation-text"></p>
+        <div class="actions">
+          <button class="primary" value="join">Join game</button>
+          <button value="watch">Just watch</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
