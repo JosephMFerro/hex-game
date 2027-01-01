@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A strategy board game from 1994. Open the link to play." />
+    <meta property="og:title" content="Join my Hex game" />
+    <title>Hex</title>
+    <link rel="icon" type="image/svg+xml" href="../logo.svg" />
+    <script>
+      // Before the first paint, so a chosen theme doesn't flash the original one. See src/ui/themes.ts.
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem("hex-theme") ?? "original";
+      } catch {}
+    </script>
+    <script type="module" crossorigin src="../assets/index-CRVm97O7.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/index-YhsQ0Pjx.css">
+  </head>
+  <body>
+    <main class="table" id="table">
+      <h1 class="wordmark">Hex</h1>
+      <section class="player" id="far"></section>
+      <div class="field surface" id="field"></div>
+      <section class="player" id="near"></section>
+      <section class="status" aria-label="Game">
+        <button class="close" id="close-popup" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        <div aria-live="polite">
+          <h2 class="turn" id="turn"></h2>
+          <p id="news"></p>
+          <p class="lost" id="connection" hidden>Connection lost. Trying again.</p>
+        </div>
+        <div class="actions">
+          <button class="primary" id="pass" type="button" hidden>Pass</button>
+          <button class="primary" id="retry" type="button" hidden>Try again</button>
+          <button class="primary" id="again" type="button" hidden>Play again</button>
+          <button id="another" type="button" hidden>New game</button>
+        </div>
+        <div class="invite" id="invite" hidden>
+          <input id="invite-link" type="text" aria-label="Link for your friend" readonly />
+          <button class="primary" id="copy" type="button">Copy</button>
+        </div>
+      </section>
+      <nav class="bar" aria-label="Game menu">
+        <button class="bar-new" id="bar-new" type="button" aria-label="New game">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          New
+        </button>
+        <button id="undo" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4" /></svg>
+          Undo
+        </button>
+        <button id="games-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9zM12 8.5l3.2 1.8v3.6L12 15.7l-3.2-1.8v-3.6z" /></svg>
+          Games
+          <span class="badge" id="games-badge" hidden></span>
+        </button>
+        <button id="rules-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 9a2.9 2.9 0 1 1 4.2 2.6c-1 .5-1.4 1.1-1.4 2.2M12 17.2v.1" /><circle cx="12" cy="12" r="9" /></svg>
+          Rules
+        </button>
+        <button class="gear" id="settings-button" type="button" popovertarget="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="2.6" /><circle cx="8" cy="17" r="2.6" /></svg>
+          Settings
+        </button>
+      </nav>
+    </main>
+
+    <div class="settings" id="settings" popover role="dialog" aria-label="Settings">
+      <fieldset id="themes"><legend>Theme</legend></fieldset>
+      <label class="sound"><input id="sound" type="checkbox" /> Sounds</label>
+    </div>
+
+    <dialog class="sheet" id="games" aria-labelledby="games-title">
+      <header><h2 id="games-title">Games</h2><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></header>
+      <button class="primary" id="new-game" type="button">New game</button>
+      <div id="games-list"></div>
+    </dialog>
+
+    <dialog class="sheet" id="setup" aria-labelledby="setup-title">
+      <form method="dialog">
+        <header><h2 id="setup-title">New game</h2><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></header>
+        <fieldset class="choices" id="opponents"><legend>Play against</legend></fieldset>
+        <fieldset class="colors" id="colors"><legend>Your color</legend></fieldset>
+        <fieldset class="choices" id="starters"><legend>Who starts</legend></fieldset>
+        <div class="either">
+          <fieldset class="choices" id="levels"><legend>Difficulty</legend></fieldset>
+          <p id="about"></p>
+        </div>
+        <p id="replaces" hidden>This replaces your unfinished game on this device.</p>
+        <button class="primary" value="start">Start game</button>
+      </form>
+    </dialog>
+
+    <dialog class="sheet" id="rules" aria-labelledby="rules-title">
+      <header><h2 id="rules-title">How to play</h2><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></header>
+      <ul class="rules">
+        <li>Slide one piece in a straight line, as far as the way is clear. Nothing crosses the center.</li>
+        <li>Trap an enemy piece between two of yours, at any distance, and it is hexed. It can't move or trap anything.</li>
+        <li>Free a hexed piece by blocking the line, or by hexing one of the two pieces holding it.</li>
+        <li>If an enemy piece is hexed when your turn starts, you can spend the turn capturing it.</li>
+        <li>You can't stop between two enemy pieces, but you can pass through.</li>
+        <li>Win by capturing the enemy Hexcellency (the tall piece), or by moving yours to the Hexdom of your color on the far side.</li>
+      </ul>
+    </dialog>
+
+    <dialog id="invitation" aria-labelledby="invitation-title">
+      <form method="dialog">
+        <h2 id="invitation-title">Join this game?</h2>
+        <p id="invitation-text"></p>
+        <div class="actions">
+          <button class="primary" value="join">Join game</button>
+          <button value="watch">Just watch</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
