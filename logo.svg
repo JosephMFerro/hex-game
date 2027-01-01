@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24.5 -29 49 49">
+  <!-- The orange Hexcellency, drawn as on the board (src/ui/board-view.ts), in the Original theme's colors. -->
+  <path fill="#a6663f" d="M0-28 14.72-19.5V10.5L0 19-14.72 10.5V-19.5Z"/>
+  <path fill="#dd8745" stroke="#e5a16e" d="M0-28 14.72-19.5V-2.5L0 6-14.72-2.5V-19.5Z"/>
+  <path fill="none" stroke="#fff" stroke-width="2.5" stroke-opacity=".9" d="M0-22.5 9.96-16.75V-5.25L0 .5-9.96-5.25V-16.75Z"/>
+</svg>
